@@ -1,11 +1,14 @@
 
-from fastapi import FastAPI, UploadFile, File, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
+import os
 import fitz
 import re
 import sqlite3
 import json
+
 from datetime import datetime
+from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
 
 app = FastAPI(
     title="VeriDocs AI",
@@ -13,20 +16,32 @@ app = FastAPI(
     version="4.1.0"
 )
 
+
+frontend_url = os.getenv("FRONTEND_URL")
+
+allowed_origins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "http://127.0.0.1:5501",
+    "http://localhost:5501"
+]
+
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
-        "http://127.0.0.1:5501",
-        "http://localhost:5501"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
-DATABASE = "veridocs_history.db"
+
+DATABASE = os.getenv(
+    "DATABASE_PATH",
+    os.path.join(os.path.dirname(__file__), "veridocs_history.db")
+)
 
 
 def get_connection():
@@ -645,7 +660,8 @@ def get_supplier_risk():
         supplier["risk_score"] = risk_score
         supplier["risk_level"] = risk_level
         supplier["discrepancy_rate"] = round(
-            (discrepancies / total) * 100, 2
+            (discrepancies / total) * 100,
+            2
         )
 
         supplier_reports.append(supplier)
