@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriDocs AI | Intelligent Document Verification</title>
+    <meta name="description" content="VeriDocs AI helps businesses verify invoices and purchase orders, identify discrepancies and review documents efficiently.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">V</span>
+                <span>VeriDocs <span class="logo-highlight">AI</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#workflow">How It Works</a>
+                <a href="#history">History</a>
+                <a href="#supplierRisk">Supplier Risk</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <a href="#upload" class="nav-button">Get Started</a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="container hero-container">
+
+                <div class="hero-content">
+                    <span class="eyebrow">
+                        <span class="live-dot"></span>
+                        INTELLIGENT DOCUMENT VERIFICATION
+                    </span>
+
+                    <h1>
+                        Verify Documents.
+                        <span>Trust Every Detail.</span>
+                    </h1>
+
+                    <p>
+                        Simplify business document verification with
+                        intelligent extraction, automated comparisons
+                        and discrepancy detection.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#upload" class="primary-button">
+                            Verify Documents <span>→</span>
+                        </a>
+
+                        <a href="#features" class="secondary-button">
+                            Explore Features
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <span>✓ Invoice Verification</span>
+                        <span>✓ PO Matching</span>
+                        <span>✓ Intelligent Review</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="preview-card">
+                        <div class="preview-header">
+                            <div>
+                                <span class="preview-label">DOCUMENT INTELLIGENCE</span>
+                                <h3>Verification Overview</h3>
+                            </div>
+                            <span class="preview-icon">✦</span>
+                        </div>
+
+                        <div class="preview-stat">
+                            <div class="stat-icon">▤</div>
+                            <div>
+                                <strong>Invoice & PO</strong>
+                                <span>Document comparison</span>
+                            </div>
+                            <span class="stat-arrow">↗</span>
+                        </div>
+
+                        <div class="comparison-preview">
+                            <div class="comparison-item">
+                                <span>Purchase Order</span>
+                                <strong>₹4,00,000</strong>
+                            </div>
+
+                            <div class="comparison-divider">VS</div>
+
+                            <div class="comparison-item">
+                                <span>Invoice</span>
+                                <strong>₹4,50,000</strong>
+                            </div>
+                        </div>
+
+                        <div class="preview-alert">
+                            <span class="alert-symbol">!</span>
+                            <div>
+                                <strong>Illustrative discrepancy</strong>
+                                <span>Price difference: ₹50,000</span>
+                            </div>
+                        </div>
+
+                        <p class="preview-note">
+                            Example interface preview — not a live verification result.
+                        </p>
+                    </div>
+
+                    <div class="floating-tag">
+                        <span>✦</span> AI-Powered Intelligence
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="upload-section" id="upload">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">GET STARTED</span>
+                    <h2>Start Your Document Verification</h2>
+                    <p>
+                        Upload your business documents to verify
+                        and identify discrepancies automatically.
+                    </p>
+                </div>
+
+                <div class="upload-card">
+                    <div class="upload-card-header">
+                        <div>
+                            <h3>Upload Documents</h3>
+                            <p>Select your invoice and purchase order.</p>
+                        </div>
+
+                        <span class="secure-label">
+                            <span>◆</span> PDF UPLOAD
+                        </span>
+                    </div>
+
+                    <div class="upload-grid">
+                        <div class="upload-box">
+                            <div class="upload-icon">▤</div>
+                            <h4>Invoice Document</h4>
+                            <p>Upload the supplier invoice.</p>
+
+                            <label for="invoiceFile" class="file-label">
+                                Choose Invoice PDF
+                            </label>
+
+                            <input type="file" id="invoiceFile" accept=".pdf,application/pdf">
+
+                            <span id="invoiceName" class="file-status">
+                                No invoice selected
+                            </span>
+                        </div>
+
+                        <div class="upload-box">
+                            <div class="upload-icon">▧</div>
+                            <h4>Purchase Order</h4>
+                            <p>Upload the corresponding purchase order.</p>
+
+                            <label for="purchaseFile" class="file-label">
+                                Choose Purchase Order PDF
+                            </label>
+
+                            <input type="file" id="purchaseFile" accept=".pdf,application/pdf">
+
+                            <span id="purchaseName" class="file-status">
+                                No purchase order selected
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="upload-footer">
+                        <p class="file-guideline">
+                            Supported format: PDF · Maximum size: 10 MB per file
+                        </p>
+
+                        <button type="button" id="verifyButton" class="verify-button">
+                            Verify Documents <span>→</span>
+                        </button>
+                    </div>
+
+                    <p id="verificationMessage" class="verification-message" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection" hidden>
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">VERIFICATION REPORT</span>
+                    <h2>Document Verification Results</h2>
+                    <p>
+                        Review extracted information and comparison
+                        between your uploaded documents.
+                    </p>
+                </div>
+
+                <div class="results-card">
+                    <div class="results-header">
+                        <div>
+                            <span class="preview-label">VERIFICATION STATUS</span>
+                            <h3>Analysis Summary</h3>
+                        </div>
+
+                        <span id="overallStatus" class="status-badge">Pending</span>
+                    </div>
+
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <span>Purchase Order Total</span>
+                            <strong id="poTotal">₹0.00</strong>
+                        </div>
+
+                        <div class="summary-card">
+                            <span>Invoice Total</span>
+                            <strong id="invoiceTotal">₹0.00</strong>
+                        </div>
+
+                        <div class="summary-card">
+                            <span>Total Difference</span>
+                            <strong id="differenceAmount">₹0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="extracted-details-section">
+                        <div class="table-heading">
+                            <h3>Extracted Document Information</h3>
+                            <p>Information identified from uploaded PDF documents.</p>
+                        </div>
+
+                        <div class="extracted-details-grid">
+                            <div class="extracted-document-card">
+                                <div class="extracted-card-header">
+                                    <span class="upload-icon">▧</span>
+                                    <div>
+                                        <h3>Purchase Order Details</h3>
+                                        <p>Extracted information</p>
+                                    </div>
+                                </div>
+
+                                <div class="details-table-container">
+                                    <table class="comparison-table">
+                                        <tbody id="poDetailsBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="extracted-document-card">
+                                <div class="extracted-card-header">
+                                    <span class="upload-icon">▤</span>
+                                    <div>
+                                        <h3>Invoice Details</h3>
+                                        <p>Extracted information</p>
+                                    </div>
+                                </div>
+
+                                <div class="details-table-container">
+                                    <table class="comparison-table">
+                                        <tbody id="invoiceDetailsBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-table-container">
+                        <div class="table-heading">
+                            <h3>Field-by-Field Comparison</h3>
+                            <p>Purchase Order vs Invoice</p>
+                        </div>
+
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Purchase Order</th>
+                                    <th>Invoice</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="result-message-box">
+                        <span class="result-message-icon">✦</span>
+                        <div>
+                            <h4>Verification Explanation</h4>
+                            <p id="resultMessage">
+                                Your verification report will appear here.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="report-download-section">
+                        <div class="report-download-info">
+                            <h3>Download Verification Report</h3>
+                            <p>Save your document verification results as a PDF file.</p>
+                        </div>
+
+                        <button type="button" id="downloadReportButton" class="download-report-button">
+                            <span>↓</span> Download PDF Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section" id="history">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">VERIFICATION RECORDS</span>
+                    <h2>Document Verification History</h2>
+                    <p>
+                        Track previous document verifications and review
+                        recorded discrepancies.
+                    </p>
+                </div>
+
+                <div class="history-dashboard">
+                    <div class="history-summary-grid">
+                        <div class="history-summary-card total">
+                            <div class="history-card-icon">▤</div>
+                            <span>Total Verifications</span>
+                            <strong id="historyTotal">0</strong>
+                        </div>
+
+                        <div class="history-summary-card verified">
+                            <div class="history-card-icon">✓</div>
+                            <span>Verified Documents</span>
+                            <strong id="historyVerified">0</strong>
+                        </div>
+
+                        <div class="history-summary-card discrepancy">
+                            <div class="history-card-icon">⚠</div>
+                            <span>Discrepancies Found</span>
+                            <strong id="historyDiscrepancies">0</strong>
+                        </div>
+
+                        <div class="history-summary-card difference">
+                            <div class="history-card-icon">₹</div>
+                            <span>Total Difference</span>
+                            <strong id="historyDifference">₹0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="history-table-container">
+                        <div class="history-table-header">
+                            <div>
+                                <h3>Recent Verification Records</h3>
+                                <p>Previously processed documents.</p>
+                            </div>
+
+                            <button type="button" id="refreshHistoryButton" class="refresh-history-button">
+                                ↻ Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Purchase Order</th>
+                                        <th>Invoice</th>
+                                        <th>Status</th>
+                                        <th>Difference</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="historyTableBody">
+                                    <tr>
+                                        <td colspan="7">Loading verification history...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p id="historyMessage" class="history-message" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="supplier-risk-section" id="supplierRisk">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">SUPPLIER INTELLIGENCE</span>
+                    <h2>Supplier Risk Analysis</h2>
+                    <p>
+                        Review supplier verification history and identify
+                        recurring document discrepancies.
+                    </p>
+                </div>
+
+                <div class="supplier-risk-dashboard">
+
+                    <div class="supplier-risk-summary-grid">
+
+                        <div class="supplier-risk-summary-card">
+                            <div class="risk-summary-icon">▤</div>
+                            <span>Total Suppliers</span>
+                            <strong id="riskTotalSuppliers">0</strong>
+                        </div>
+
+                        <div class="supplier-risk-summary-card">
+                            <div class="risk-summary-icon">⚠</div>
+                            <span>High Risk Suppliers</span>
+                            <strong id="riskHighSuppliers">0</strong>
+                        </div>
+
+                        <div class="supplier-risk-summary-card">
+                            <div class="risk-summary-icon">◉</div>
+                            <span>Medium Risk Suppliers</span>
+                            <strong id="riskMediumSuppliers">0</strong>
+                        </div>
+
+                        <div class="supplier-risk-summary-card">
+                            <div class="risk-summary-icon">✓</div>
+                            <span>Low Risk Suppliers</span>
+                            <strong id="riskLowSuppliers">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="supplier-risk-table-container">
+
+                        <div class="supplier-risk-table-header">
+
+                            <div>
+                                <h3>Supplier Risk Reports</h3>
+                                <p>Risk indicators calculated from recorded verification history.</p>
+                            </div>
+
+                            <button type="button" id="refreshSupplierRiskButton" class="refresh-history-button">
+                                ↻ Refresh Analysis
+                            </button>
+
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="supplier-risk-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Supplier Name</th>
+                                        <th>GSTIN</th>
+                                        <th>Total Invoices</th>
+                                        <th>Discrepancies</th>
+                                        <th>Risk Score</th>
+                                        <th>Risk Level</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="supplierRiskTableBody">
+                                    <tr>
+                                        <td colspan="6">Loading supplier risk analysis...</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="supplierRiskMessage" class="history-message" role="status" aria-live="polite"></p>
+
+                    </div>
+
+                    <div class="supplier-risk-note">
+                        <strong>Risk Score Information</strong>
+                        <p>
+                            Risk scores are historical discrepancy indicators based on
+                            available verification records. They do not establish fraud
+                            or supplier misconduct.
+                        </p>
+                        <div class="risk-legend">
+                            <span class="risk-low">Low: 0–24</span>
+                            <span class="risk-medium">Medium: 25–59</span>
+                            <span class="risk-high">High: 60–100</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">OUR CAPABILITIES</span>
+                    <h2>Smarter Document Management</h2>
+                    <p>
+                        Designed to help business teams reduce manual
+                        document checking and identify inconsistencies.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon">▤</div>
+                        <h3>Intelligent Extraction</h3>
+                        <p>
+                            Extract important information such as invoice
+                            numbers, dates, supplier names and amounts.
+                        </p>
+                        <span class="feature-tag">Document Processing</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">⇄</div>
+                        <h3>Document Matching</h3>
+                        <p>
+                            Compare invoice details with purchase orders
+                            to identify inconsistent information.
+                        </p>
+                        <span class="feature-tag">Automated Comparison</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">⚠</div>
+                        <h3>Discrepancy Detection</h3>
+                        <p>
+                            Identify differences in prices, quantities,
+                            taxes and other important document fields.
+                        </p>
+                        <span class="feature-tag">Rule-Based Verification</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">✦</div>
+                        <h3>AI Explanations</h3>
+                        <p>
+                            Help employees understand why a document
+                            has been flagged for additional review.
+                        </p>
+                        <span class="feature-tag">Explainable Analysis</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">◉</div>
+                        <h3>Duplicate Detection</h3>
+                        <p>
+                            Identify potentially repeated invoices
+                            and suspicious document patterns.
+                        </p>
+                        <span class="feature-tag">Intelligent Analysis</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">✓</div>
+                        <h3>Human Review</h3>
+                        <p>
+                            Provide a review process where authorized
+                            employees make the final approval decision.
+                        </p>
+                        <span class="feature-tag">Approval Workflow</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="workflow-section" id="workflow">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">SIMPLE WORKFLOW</span>
+                    <h2>How VeriDocs AI Works</h2>
+                    <p>
+                        A structured process for business document verification.
+                    </p>
+                </div>
+
+                <div class="workflow-grid">
+                    <div class="workflow-card">
+                        <span class="step-number">01</span>
+                        <div class="workflow-icon">↑</div>
+                        <h3>Upload</h3>
+                        <p>Upload invoices and purchase order documents.</p>
+                    </div>
+
+                    <div class="workflow-card">
+                        <span class="step-number">02</span>
+                        <div class="workflow-icon">▤</div>
+                        <h3>Extract</h3>
+                        <p>Extract relevant information from documents.</p>
+                    </div>
+
+                    <div class="workflow-card">
+                        <span class="step-number">03</span>
+                        <div class="workflow-icon">⇄</div>
+                        <h3>Compare</h3>
+                        <p>Compare important fields and identify differences.</p>
+                    </div>
+
+                    <div class="workflow-card">
+                        <span class="step-number">04</span>
+                        <div class="workflow-icon">✓</div>
+                        <h3>Review</h3>
+                        <p>Review verification results before approval.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <div class="container about-container">
+                <div class="about-content">
+                    <span class="eyebrow">ABOUT VERIDOCS AI</span>
+                    <h2>Making Business Document Verification Smarter.</h2>
+
+                    <p>
+                        VeriDocs AI is designed to assist finance,
+                        procurement and business teams by simplifying
+                        document verification.
+                    </p>
+
+                    <p>
+                        By combining document processing, intelligent
+                        analysis and rule-based validation, the platform
+                        aims to make document review more efficient,
+                        transparent and understandable.
+                    </p>
+
+                    <a href="#upload" class="primary-button">
+                        Get Started <span>→</span>
+                    </a>
+                </div>
+
+                <div class="about-highlight">
+                    <div class="highlight-symbol">✦</div>
+                    <h3>Accuracy. Transparency. Intelligence.</h3>
+                    <p>
+                        Better document insights.
+                        Clearer verification results.
+                        More informed business decisions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <a href="#home" class="logo footer-logo">
+                <span class="logo-icon">V</span>
+                <span>VeriDocs <span class="logo-highlight">AI</span></span>
+            </a>
+
+            <p>
+                Intelligent Business Document Verification Platform.
+            </p>
+
+            <span class="copyright">
+                © 2026 VeriDocs AI. All rights reserved.
+            </span>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
